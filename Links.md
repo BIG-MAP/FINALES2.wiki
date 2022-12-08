@@ -6,6 +6,8 @@ This is a collection of links to further documents related to the project.
 
 Lessons learned:
 
+Pre-print of the initial FINALES: [https://doi.org/10.26434/chemrxiv-2022-grgrd](https://doi.org/10.26434/chemrxiv-2022-grgrd)
+
 ## Requirements
 
 List of requirements:
