@@ -12,3 +12,6 @@ password: "ExamplePassword"\
 Usergroup: NOT YET IMPLEMENTED
 
 # Tenant registration
+If the tenant has not made sure their capability is present in FINALES, first follow "How to add new schemas for my quantity and method" at https://github.com/BIG-MAP/FINALES2_schemas.
+
+.....
