@@ -44,8 +44,57 @@ Follow the instructions in this section, if your tenant shall be operated in an 
 Your tenant needs to provide the following abilities to be able to communicate with FINALES:
 * **Login to FINALES**\
 The tenant needs to be able to login to the server. The login is achieved using the `\authenticate` endpoint of FINALES providing a username and password. For this to work, a user for the tenant needs to be registered beforehand following the instructions given in the section "User registration" of this Wiki.
+The call for logging in should read as follows:
+```python
+access_information = requests.post(
+                (
+                    f"http://<FINALES_host>:"
+                    f"<FINALES_port>/user_management/authenticate/"
+                ),
+                data={
+                    "grant_type": "",
+                    "username": f"<username>",
+                    "password": f"<password>",
+                    "scope": "",
+                    "client_id": "",
+                    "client_secret": "",
+                },
+                headers={
+                    "accept": "application/json",
+                    "Content-Type": "application/x-www-form-urlencoded",
+                },
+            )
+```
+The information enclosed by `<>` is provided to you by the server and user administrator.
+Based on the output of this call, an autorization header needs to be assembled according to the following scheme:
+```python
+access_information = access_information.json()
+{
+                "accept": "application/json",
+                "Authorization": (
+                    f"{access_information['token_type'].capitalize()} "
+                    f"{access_information['access_token']}"
+                ),
+}
+```
+This Authorization header needs to be updated after each new login and must be provided to every endpoint. For examples on how to pass it on, please see the following code examples in this section.
+
+An example of the use of this call in the context of a tenant can be found in the [reference tenant](https://github.com/BIG-MAP/FINALES2/blob/b19a5edaf8f84fa8c7431eaa15c52c87f878ce98/src/FINALES2/tenants/referenceTenant.py#L41). An example of how to assemble and use the authentication header can be found in the [reference tenant](https://github.com/BIG-MAP/FINALES2/blob/b19a5edaf8f84fa8c7431eaa15c52c87f878ce98/src/FINALES2/tenants/referenceTenant.py#L61).
+
 * **Pull pending requests from FINALES**\
 The pending requests may be pulled using the `\get_pending_requests` endpoint. The endpoint allows to filter the pending requests for a quantity and method, which may be passed as parameters. This endpoint should be called repeatedly in a time interval. The tenant developer is free to define the interval for the requests. This interval is not predefined by FINALES.
+The call for getting pending requests should read as follows:
+```python
+pendingRequests = requests.get(
+            f"http://<FINALES_host>"
+            f":<FINALES_port>/pending_requests/",
+            params={},
+            headers=<authorization_header>,
+        )
+```
+The `<authorization_header>` is the one you created after the login.
+An example of the use of this call in the context of a tenant can be found in the [reference tenant](https://github.com/BIG-MAP/FINALES2/blob/b19a5edaf8f84fa8c7431eaa15c52c87f878ce98/src/FINALES2/tenants/referenceTenant.py#L187).
+
 * **Filter the requests**\
 The tenant needs to be able to filter the requests obtained from the `\get_pending_requests` endpoint to assure, that they correspond to its capabilities. This requires at least to check the request against the limitations of the tenant. If the prefiltering function of the endpoint is not used, filtering by the quantity and method is additionally required to be done by the tenant.
 * **Select request(s) to work on**\
@@ -83,3 +132,14 @@ This ID is assigned to the tenant upon registration according to the instruction
 
 ## Posting results
 After processing a request, the tenant needs to post its results in the format as it is defined for the respective quantity and method in the schemas repository https://github.com/BIG-MAP/FINALES2_schemas wrapped in `data` field of the `Result` object as defined in `src/FINALES2/server/schemas.py`.
+The call for posting results should read as follows:
+```python
+_postedResult = requests.post(
+            f"http://<FINALES_host>"
+            f":<FINALES_port>/results/",
+            json=result,
+            params={},
+            headers=<authorization_header>,
+        )
+```
+An example of the use of this call in the context of a tenant can be found in the [reference tenant](https://github.com/BIG-MAP/FINALES2/blob/b19a5edaf8f84fa8c7431eaa15c52c87f878ce98/src/FINALES2/tenants/referenceTenant.py#LL219C9-L225C10).
