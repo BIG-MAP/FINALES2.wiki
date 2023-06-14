@@ -45,9 +45,9 @@ Your tenant needs to provide the following abilities to be able to communicate w
 * **Login to FINALES**\
 The tenant needs to be able to login to the server. The login is achieved using the `\authenticate` endpoint of FINALES providing a username and password. For this to work, a user for the tenant needs to be registered beforehand following the instructions given in the section "User registration" of this Wiki.
 * **Pull pending requests from FINALES**\
-The pending requests may be pulled using the `/get_pending_requests` endpoint. The endpoint allows to filter the pending requests for a quantity and method, which may be passed as parameters. This endpoint should be called repeatedly in a time interval. The tenant developer is free to define the interval for the requests. This interval is not predefined by FINALES.
+The pending requests may be pulled using the `\get_pending_requests` endpoint. The endpoint allows to filter the pending requests for a quantity and method, which may be passed as parameters. This endpoint should be called repeatedly in a time interval. The tenant developer is free to define the interval for the requests. This interval is not predefined by FINALES.
 * **Filter the requests**\
-The tenant needs to be able to filter the requests obtained from the `/get_pending_requests` endpoint to assure, that they correspond to its capabilities. This requires at least to check the request against the limitations of the tenant. If the prefiltering function of the endpoint is not used, filtering by the quantity and method is additionally required to be done by the tenant.
+The tenant needs to be able to filter the requests obtained from the `\get_pending_requests` endpoint to assure, that they correspond to its capabilities. This requires at least to check the request against the limitations of the tenant. If the prefiltering function of the endpoint is not used, filtering by the quantity and method is additionally required to be done by the tenant.
 * **Select request(s) to work on**\
 Once the feasibility of a request is ensured, the tenant needs to select one or several requests to process. Whether requests are processed one by one or batchwise depends on the typical mode of operation of the tenant.
 * **Processing the request**
