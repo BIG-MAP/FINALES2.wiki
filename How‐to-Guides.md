@@ -13,7 +13,7 @@ $ docker build -t finales_image:v0.1 .
 ```
 
 ``` console
-$ docker run finales_image:v0.1
+$ docker run -p 1118:8888 --env SHELL="/bin/bash" finales_image:v0.1
 ```
 
 
