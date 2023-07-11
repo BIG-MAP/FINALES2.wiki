@@ -12,6 +12,11 @@ The exact characteristics of your setup will depend on
 $ docker build -t finales_image:v0.1 .
 ```
 
+``` console
+$ docker run finales_image:v0.1
+```
+
+
 ## How-to add a new capability
 
 ## How-to add a new tenant
