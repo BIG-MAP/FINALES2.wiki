@@ -9,11 +9,38 @@ Starting a FINALES server is quite easy once you have set up the correct environ
 The exact characteristics of your setup will depend on 
 
 ``` console
-$ docker build -t finales_image:v0.1 .
+$ docker build -t finales_image .
 ```
 
 ``` console
-$ docker run -p 1118:8888 --env SHELL="/bin/bash" finales_image:v0.1
+$ docker run -p 8888:8888 -p 13371:13371 --env SHELL="/bin/bash" finales_image
+
+[I 2023-07-11 14:30:42.421 ServerApp] jupyterlab | extension was successfully linked.
+[I 2023-07-11 14:30:42.422 ServerApp] nbclassic | extension was successfully linked.
+[I 2023-07-11 14:30:42.423 ServerApp] Writing Jupyter server cookie secret to /root/.local/share/jupyter/runtime/jupyter_cookie_secret
+[I 2023-07-11 14:30:42.643 ServerApp] notebook_shim | extension was successfully linked.
+[I 2023-07-11 14:30:42.661 ServerApp] notebook_shim | extension was successfully loaded.
+[I 2023-07-11 14:30:42.661 LabApp] JupyterLab extension loaded from /opt/conda/lib/python3.9/site-packages/jupyterlab
+[I 2023-07-11 14:30:42.661 LabApp] JupyterLab application directory is /opt/conda/share/jupyter/lab
+[I 2023-07-11 14:30:42.663 ServerApp] jupyterlab | extension was successfully loaded.
+[I 2023-07-11 14:30:42.667 ServerApp] nbclassic | extension was successfully loaded.
+[I 2023-07-11 14:30:42.667 ServerApp] Serving notebooks from local directory: /root
+[I 2023-07-11 14:30:42.667 ServerApp] Jupyter Server 1.13.5 is running at:
+[I 2023-07-11 14:30:42.667 ServerApp] http://7085aba9d4db:8888/lab?token=6379a29161b1919cf8af1beb5de6798ac7eed0ac57bd95db
+[I 2023-07-11 14:30:42.667 ServerApp]  or http://127.0.0.1:8888/lab?token=6379a29161b1919cf8af1beb5de6798ac7eed0ac57bd95db
+[I 2023-07-11 14:30:42.667 ServerApp] Use Control-C to stop this server and shut down all kernels (twice to skip confirmation).
+[C 2023-07-11 14:30:42.669 ServerApp] 
+    
+    To access the server, open this file in a browser:
+        file:///root/.local/share/jupyter/runtime/jpserver-1-open.html
+    Or copy and paste one of these URLs:
+        http://7085aba9d4db:8888/lab?token=6379a29161b1919cf8af1beb5de6798ac7eed0ac57bd95db
+     or http://127.0.0.1:8888/lab?token=6379a29161b1919cf8af1beb5de6798ac7eed0ac57bd95db
+
+```
+
+``` console
+$ finales server start --ip 0.0.0.0
 ```
 
 
