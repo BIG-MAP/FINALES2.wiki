@@ -6,16 +6,16 @@
 ## How-to set up a FINALES server
 
 Starting a FINALES server is quite easy once you have set up the correct environment.
-For example, one could just clone the repository, create a virtual environment and pip install the package there.
+For example, one could just (1) clone the repository, (2) create a virtual environment and (3) pip install the package there.
 For starting the server the only command necessary is then:
 
 ```
-
+$ finales server start
 ```
 
 However, the setup of a standardized a reproducible environment could be challenging for some use cases.
 To help with this, together with the code we also include a Dockerfile to build a default environment for deploying and developing finales.
-The first thing you need to do after downloading the repository is to create the image that docker is going to use for starting the containers:
+The first thing you need to do after downloading or cloning the repository is to create the image that docker is going to use for starting the containers:
 
 ``` console
 $ docker build -t finales_image .
@@ -27,10 +27,13 @@ You should be able to see the new image by running:
 ``` console
 $ docker images
 REPOSITORY                       TAG         IMAGE ID       CREATED         SIZE
-finales_image                    v0.1        85fb8f04d4d0   22 hours ago    1.52GB
+finales_image                    latest      85fb8f04d4d0   22 hours ago    1.52GB
 <none>                           <none>      3e400e580953   23 hours ago    1.18GB
 <none>                           <none>      62f0f7822bad   4 days ago      2.57GB
 ```
+
+Now you need to start the container.
+The first time you do this, you will need 
 
 ``` console
 $ docker run -p 8888:8888 -p 13371:13371 --env SHELL="/bin/bash" finales_image
