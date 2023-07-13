@@ -72,23 +72,43 @@ Note that this terminal will now be blocked by the container until you press `CT
 But if you open a different terminal you should be able to see the container running as well:
 
 ```
-docker ps
+user@computer$ docker ps
 CONTAINER ID   IMAGE                  COMMAND                  CREATED          STATUS                  PORTS                                              NAMES
 c7f4415cd603   finales_image          "jupyter-lab --ip=0.…"   12 minutes ago   Up 7 seconds            0.0.0.0:8888->8888/tcp, 0.0.0.0:13371->13371/tcp   finales_container
+```
+
+If you need to stop the container, you can later start it again with the `docker start` command.
+We will do it with the "attach" option, that will block the terminal again, but will also show all the log of events inside of the container.
+
+```
+user@computer$ docker start -a finales_container
+[I 2023-07-13 07:47:04.387 ServerApp] jupyterlab | extension was successfully linked.
+[I 2023-07-13 07:47:04.389 ServerApp] nbclassic | extension was successfully linked.
+[I 2023-07-13 07:47:04.515 ServerApp] notebook_shim | extension was successfully linked.
+[I 2023-07-13 07:47:04.530 ServerApp] notebook_shim | extension was successfully loaded.
+[I 2023-07-13 07:47:04.530 LabApp] JupyterLab extension loaded from /opt/conda/lib/python3.9/site-packages/jupyterlab
+[I 2023-07-13 07:47:04.530 LabApp] JupyterLab application directory is /opt/conda/share/jupyter/lab
+[I 2023-07-13 07:47:04.532 ServerApp] jupyterlab | extension was successfully loaded.
+[I 2023-07-13 07:47:04.534 ServerApp] nbclassic | extension was successfully loaded.
+[I 2023-07-13 07:47:04.534 ServerApp] Serving notebooks from local directory: /root
+[I 2023-07-13 07:47:04.534 ServerApp] Jupyter Server 1.13.5 is running at:
+[I 2023-07-13 07:47:04.534 ServerApp] http://c7f4415cd603:8888/lab?token=827bb821a7ac63cc27577b5767e5f97e057f0af91823103f
+[I 2023-07-13 07:47:04.534 ServerApp]  or http://127.0.0.1:8888/lab?token=827bb821a7ac63cc27577b5767e5f97e057f0af91823103f
+[I 2023-07-13 07:47:04.534 ServerApp] Use Control-C to stop this server and shut down all kernels (twice to skip confirmation).
+[C 2023-07-13 07:47:04.536 ServerApp] 
+    
+    To access the server, open this file in a browser:
+        file:///root/.local/share/jupyter/runtime/jpserver-1-open.html
+    Or copy and paste one of these URLs:
+        http://c7f4415cd603:8888/lab?token=827bb821a7ac63cc27577b5767e5f97e057f0af91823103f
+     or http://127.0.0.1:8888/lab?token=827bb821a7ac63cc27577b5767e5f97e057f0af91823103f
 
 ```
 
-
-``` console
-(base) root@container$ finales server start --ip 0.0.0.0
-```
-
-Starting a FINALES server is quite easy once you have set up the correct environment.
-For example, one could just (1) clone the repository, (2) create a virtual environment and (3) pip install the package there.
-For starting the server the only command necessary is then:
+Finally, once you have the FINALES package installed correctly in some environment (either the docker setup above or other), starting the server just requires you to run:
 
 ```
-$ finales server start
+(base) root@container$ finales server start
 ```
 
 ## How-to add a new capability
