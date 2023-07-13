@@ -64,7 +64,7 @@ user@computer$ docker run --name finales_container -p 1088:8888 -p 1071:13371 --
 
 
 ``` console
-root@container$ finales server start --ip 0.0.0.0
+(base) root@container$ finales server start --ip 0.0.0.0
 ```
 
 Starting a FINALES server is quite easy once you have set up the correct environment.
