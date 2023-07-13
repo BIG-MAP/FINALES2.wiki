@@ -33,10 +33,13 @@ finales_image                    latest      85fb8f04d4d0   22 hours ago    1.52
 
 Now you need to start the container.
 The first time you do this, you will need to provide all the necessary configurations that you want it to have.
-A useful setup example would be:
+For the following example we will want to:
+ - Give a recognizable name for the container (`finales_container`)
+ - Expose the ports 8888 and 13371 inside the container (the first for the jupyterlab interface, the second for the fast-api server).
+ - Set up the environment variable for using the bash shell
 
 ``` console
-user@computer$ docker run --name finales_container -p 1088:8888 -p 1071:13371 --env SHELL="/bin/bash" finales_image 
+user@computer$ docker run --name finales_container -p 8888:8888 -p 13371:13371 --env SHELL="/bin/bash" finales_image 
 [I 2023-07-13 07:34:37.004 ServerApp] jupyterlab | extension was successfully linked.
 [I 2023-07-13 07:34:37.007 ServerApp] nbclassic | extension was successfully linked.
 [I 2023-07-13 07:34:37.008 ServerApp] Writing Jupyter server cookie secret to /root/.local/share/jupyter/runtime/jupyter_cookie_secret
