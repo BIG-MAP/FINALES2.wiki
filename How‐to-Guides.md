@@ -5,23 +5,22 @@
 
 ## How-to set up a FINALES server
 
-Starting a FINALES server is quite easy once you have set up the correct environment.
-For example, one could just (1) clone the repository, (2) create a virtual environment and (3) pip install the package there.
-For starting the server the only command necessary is then:
+Providing a generalized way of deploying a service is far from being an easy task, and there is a whole field of work in software engineering dedicated to DevOps.
+In order to facilitate the process as much as possible, together with the FINALES code we provide a Dockerfile to set up a containerized environment to run the server.
 
-```
-$ finales server start
-```
-
-However, the setup of a standardized a reproducible environment could be challenging for some use cases.
-To help with this, together with the code we also include a Dockerfile to build a default environment for deploying and developing finales.
-The first thing you need to do after downloading or cloning the repository is to create the image that docker is going to use for starting the containers:
+The first step in any case will be to download the code from the [github repository](https://github.com/BIG-MAP/FINALES2), for example:
 
 ``` console
-$ docker build -t finales_image .
+user@computer$ git clone git@github.com:BIG-MAP/FINALES2.git
+```  
+
+Then you can use the `Dockerfile` to create the image that docker can later use for starting the containers:
+
+``` console
+user@computer$ docker build -t finales_image .
 ```
 
-Note that here we are assigning it a tag/name `finales_image`, but you can change that as long as you are consistent for the other commands.
+Note that here we are assigning it a tag/name `finales_image`, but you can change that as long as you are consistent with that in the other commands.
 You should be able to see the new image by running:
 
 ``` console
@@ -33,32 +32,32 @@ finales_image                    latest      85fb8f04d4d0   22 hours ago    1.52
 ```
 
 Now you need to start the container.
-The first time you do this, you will need 
+The first time you do this, you will need to provide all the necessary configurations that you want it to have.
+A useful setup example would be:
 
 ``` console
-$ docker run -p 8888:8888 -p 13371:13371 --env SHELL="/bin/bash" finales_image
-
-[I 2023-07-11 14:30:42.421 ServerApp] jupyterlab | extension was successfully linked.
-[I 2023-07-11 14:30:42.422 ServerApp] nbclassic | extension was successfully linked.
-[I 2023-07-11 14:30:42.423 ServerApp] Writing Jupyter server cookie secret to /root/.local/share/jupyter/runtime/jupyter_cookie_secret
-[I 2023-07-11 14:30:42.643 ServerApp] notebook_shim | extension was successfully linked.
-[I 2023-07-11 14:30:42.661 ServerApp] notebook_shim | extension was successfully loaded.
-[I 2023-07-11 14:30:42.661 LabApp] JupyterLab extension loaded from /opt/conda/lib/python3.9/site-packages/jupyterlab
-[I 2023-07-11 14:30:42.661 LabApp] JupyterLab application directory is /opt/conda/share/jupyter/lab
-[I 2023-07-11 14:30:42.663 ServerApp] jupyterlab | extension was successfully loaded.
-[I 2023-07-11 14:30:42.667 ServerApp] nbclassic | extension was successfully loaded.
-[I 2023-07-11 14:30:42.667 ServerApp] Serving notebooks from local directory: /root
-[I 2023-07-11 14:30:42.667 ServerApp] Jupyter Server 1.13.5 is running at:
-[I 2023-07-11 14:30:42.667 ServerApp] http://7085aba9d4db:8888/lab?token=6379a29161b1919cf8af1beb5de6798ac7eed0ac57bd95db
-[I 2023-07-11 14:30:42.667 ServerApp]  or http://127.0.0.1:8888/lab?token=6379a29161b1919cf8af1beb5de6798ac7eed0ac57bd95db
-[I 2023-07-11 14:30:42.667 ServerApp] Use Control-C to stop this server and shut down all kernels (twice to skip confirmation).
-[C 2023-07-11 14:30:42.669 ServerApp] 
+$ docker run --name finales_container -p 8888:8888 -p 13371:13371 --env SHELL="/bin/bash" finales_image 
+[I 2023-07-13 07:34:37.004 ServerApp] jupyterlab | extension was successfully linked.
+[I 2023-07-13 07:34:37.007 ServerApp] nbclassic | extension was successfully linked.
+[I 2023-07-13 07:34:37.008 ServerApp] Writing Jupyter server cookie secret to /root/.local/share/jupyter/runtime/jupyter_cookie_secret
+[I 2023-07-13 07:34:37.313 ServerApp] notebook_shim | extension was successfully linked.
+[I 2023-07-13 07:34:37.353 ServerApp] notebook_shim | extension was successfully loaded.
+[I 2023-07-13 07:34:37.353 LabApp] JupyterLab extension loaded from /opt/conda/lib/python3.9/site-packages/jupyterlab
+[I 2023-07-13 07:34:37.353 LabApp] JupyterLab application directory is /opt/conda/share/jupyter/lab
+[I 2023-07-13 07:34:37.355 ServerApp] jupyterlab | extension was successfully loaded.
+[I 2023-07-13 07:34:37.360 ServerApp] nbclassic | extension was successfully loaded.
+[I 2023-07-13 07:34:37.360 ServerApp] Serving notebooks from local directory: /root
+[I 2023-07-13 07:34:37.360 ServerApp] Jupyter Server 1.13.5 is running at:
+[I 2023-07-13 07:34:37.360 ServerApp] http://c7f4415cd603:8888/lab?token=cb21e5218bd24a71b1d5ea2a1a608c5d927adb339a8d651f
+[I 2023-07-13 07:34:37.360 ServerApp]  or http://127.0.0.1:8888/lab?token=cb21e5218bd24a71b1d5ea2a1a608c5d927adb339a8d651f
+[I 2023-07-13 07:34:37.360 ServerApp] Use Control-C to stop this server and shut down all kernels (twice to skip confirmation).
+[C 2023-07-13 07:34:37.363 ServerApp] 
     
     To access the server, open this file in a browser:
         file:///root/.local/share/jupyter/runtime/jpserver-1-open.html
     Or copy and paste one of these URLs:
-        http://7085aba9d4db:8888/lab?token=6379a29161b1919cf8af1beb5de6798ac7eed0ac57bd95db
-     or http://127.0.0.1:8888/lab?token=6379a29161b1919cf8af1beb5de6798ac7eed0ac57bd95db
+        http://c7f4415cd603:8888/lab?token=cb21e5218bd24a71b1d5ea2a1a608c5d927adb339a8d651f
+     or http://127.0.0.1:8888/lab?token=cb21e5218bd24a71b1d5ea2a1a608c5d927adb339a8d651f
 
 ```
 
@@ -66,6 +65,13 @@ $ docker run -p 8888:8888 -p 13371:13371 --env SHELL="/bin/bash" finales_image
 $ finales server start --ip 0.0.0.0
 ```
 
+Starting a FINALES server is quite easy once you have set up the correct environment.
+For example, one could just (1) clone the repository, (2) create a virtual environment and (3) pip install the package there.
+For starting the server the only command necessary is then:
+
+```
+$ finales server start
+```
 
 ## How-to add a new capability
 
