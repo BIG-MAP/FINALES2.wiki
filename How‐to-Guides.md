@@ -71,7 +71,7 @@ You can access it by copy-pasting the web link in your browser (`http://127.0.0.
 Note that this terminal will now be blocked by the container until you press `CTRL+C` (which will stop the container).
 But if you open a different terminal you should be able to see the container running as well:
 
-```
+``` console
 user@computer$ docker ps
 CONTAINER ID   IMAGE                  COMMAND                  CREATED          STATUS                  PORTS                                              NAMES
 c7f4415cd603   finales_image          "jupyter-lab --ip=0.…"   12 minutes ago   Up 7 seconds            0.0.0.0:8888->8888/tcp, 0.0.0.0:13371->13371/tcp   finales_container
@@ -80,7 +80,7 @@ c7f4415cd603   finales_image          "jupyter-lab --ip=0.…"   12 minutes ago 
 If you need to stop the container, you can later start it again with the `docker start` command.
 We will do it with the "attach" option, that will block the terminal again, but will also show all the log of events inside of the container.
 
-```
+``` console
 user@computer$ docker start -a finales_container
 [I 2023-07-13 07:47:04.387 ServerApp] jupyterlab | extension was successfully linked.
 [I 2023-07-13 07:47:04.389 ServerApp] nbclassic | extension was successfully linked.
@@ -107,7 +107,7 @@ user@computer$ docker start -a finales_container
 
 Finally, once you have the FINALES package installed correctly in some environment (either the docker setup above or other), starting the server just requires you to run:
 
-```
+``` console
 (base) root@container$ finales server start
 ```
 
