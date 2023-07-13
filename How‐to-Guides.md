@@ -36,8 +36,7 @@ The first time you do this, you will need to provide all the necessary configura
 A useful setup example would be:
 
 ``` console
-user@computer$ docker run --name finales_container -p 8888:8888 -p 13371:13371 \
-> --env SHELL="/bin/bash" finales_image 
+user@computer$ docker run --name finales_container -p 1088:8888 -p 1071:13371 --env SHELL="/bin/bash" finales_image 
 [I 2023-07-13 07:34:37.004 ServerApp] jupyterlab | extension was successfully linked.
 [I 2023-07-13 07:34:37.007 ServerApp] nbclassic | extension was successfully linked.
 [I 2023-07-13 07:34:37.008 ServerApp] Writing Jupyter server cookie secret to /root/.local/share/jupyter/runtime/jupyter_cookie_secret
@@ -62,8 +61,10 @@ user@computer$ docker run --name finales_container -p 8888:8888 -p 13371:13371 \
 
 ```
 
+
+
 ``` console
-$ finales server start --ip 0.0.0.0
+root@container$ finales server start --ip 0.0.0.0
 ```
 
 Starting a FINALES server is quite easy once you have set up the correct environment.
