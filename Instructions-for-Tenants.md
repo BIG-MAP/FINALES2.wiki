@@ -1,5 +1,7 @@
 to-do
 
+## How-to authenticate with the server
+
 ## How-to check the capabilities of the server
 
 ## How-to check the limitations of the server
