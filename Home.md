@@ -10,7 +10,7 @@ Please check the rest of the documentation in the [wiki of the project](https://
  * [Interact with a FINALES server]() (for tenants).
 
 
-## Installation and working environment
+# Installation and working environment
 
 Providing a generalized way of deploying a service is far from being an easy task, and there is a whole field of work in software engineering dedicated to DevOps.
 In order to facilitate the process as much as possible, together with the FINALES code we provide a Dockerfile to set up a containerized environment to run the server.
@@ -21,12 +21,12 @@ The first step in any case will be to download the code from the [github reposit
 user@computer$ git clone git@github.com:BIG-MAP/FINALES2.git
 ```  
 
-### System-wide Installation
+## System-wide Installation
 
 Open a terminal and navigate to the folder containing the repository.
 Run `pip install -e ./` to install the package as an editable package, which applies changes to your local clone of the repository. You can also use `pip install ./` or `pip install .` to install it in non-editable mode, which is more advisable for deployment, but not for development.
 
-### Docker Container
+## Docker Container
 
 Alternatively, you can use the `Dockerfile` to create an image that docker can later use for starting more isolated containers:
 
@@ -119,3 +119,6 @@ user@computer$ docker start -a finales_container
 
 ```
 
+## Acknowledgements
+
+This project has received funding from the European Union’s [Horizon 2020 research and innovation programme](https://ec.europa.eu/programmes/horizon2020/en) under grant agreement [No 957189](https://cordis.europa.eu/project/id/957189).
