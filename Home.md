@@ -4,7 +4,7 @@ Through the endpoints of the FINALES REST-API, the tenants (implemented as clien
 Each tenant is "intention agnostic", in the sense that it doesn't need to know the broader context of a given request.
 It will decide to service it or not depending on the individual specifications alone (can it produce that type of measurement? can it go to the given temperature? can the requester afford the cost of the measurement?).
 
-Below you will find the installation instructions of the server, but for more information on how to interact with or manage a server, please check the rest of the documentation in the [wiki]()
+Below you will find the installation instructions of the server, but for more information on how to interact with or manage a server, please check the rest of the documentation in the [wiki of the project](https://github.com/BIG-MAP/FINALES2/wiki).
 
 # Usage
 
