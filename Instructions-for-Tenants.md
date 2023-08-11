@@ -1,5 +1,7 @@
 to-do
 
+## How-to register users, capabilities, or tenants
+
 ## How-to authenticate with the server
 
 ## How-to check the capabilities of the server
