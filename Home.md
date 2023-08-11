@@ -21,7 +21,14 @@ The first step in any case will be to download the code from the [github reposit
 user@computer$ git clone git@github.com:BIG-MAP/FINALES2.git
 ```  
 
-Then you can use the `Dockerfile` to create the image that docker can later use for starting the containers:
+### System-wide Installation
+
+Open a terminal and navigate to the folder containing the repository.
+Run `pip install -e ./` to install the package as an editable package, which applies changes to your local clone of the repository. You can also use `pip install ./` or `pip install .` to install it in non-editable mode, which is more advisable for deployment, but not for development.
+
+### Docker Container
+
+Alternatively, you can use the `Dockerfile` to create an image that docker can later use for starting more isolated containers:
 
 ``` console
 user@computer$ docker build -t finales_image .
