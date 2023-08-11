@@ -11,6 +11,15 @@ Additionally, if this the first time starting the instance, you will need to fir
 (base) root@container$ finales db init
 ```
 
+As long as you have the database, you can start the server by running:
+
+``` console
+(base) root@container$ finales server start
+```
+
+This will block the current terminal (you can stop the server by pressing CTRL+C).
+Note that you can make changes in the server (creating new users, adding capabilities, registering tenants) without the need to stop and restart it.
+
 Alternative names for this page:
 * Guidelines for Admins
 * Manual for Admins
