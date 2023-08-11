@@ -18,6 +18,15 @@ Alternative names for this page:
 
 ## How-to add a new user
 
+The user represents the credentials required to access the endpoints of the server.
+You can create a new user by running:
+
+``` console
+(base) root@container$ finales db add user <username>
+```
+
+The command line will prompt you for the password twice (or you can also provide it as `--password <password>`, but it won't be hidden this way).
+
 ## How-to add a new capability
 
 ## How-to register a new tenant
