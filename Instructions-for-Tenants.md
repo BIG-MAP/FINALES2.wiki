@@ -9,3 +9,5 @@ to-do
 ## How-to check the pending requests
 
 ## How-to post a result
+
+## How-to check the results available
