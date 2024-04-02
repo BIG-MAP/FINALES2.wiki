@@ -41,10 +41,28 @@ Initializing the empty db file with the relational structure run
 ``` console
 (base) root@container$ finales db init
 ```
-
+Note that if a database has already been initialized and not deleted, the original database is not overwritten.
 ## How-to add/alter capability
+We define a capability as a quantity/method pair accompanied by a json schema defining with the pair, the necessary limitations and the structure of the subsequent output. If the schema for the capability is ready you run
+``` console
+(base) root@container$ finales db add capability --input-filepath <filepath>
+```
+where filepath is the path for the json schema.
+
+Note that is is not possible to add another capability with the same quantity/method pair. Once the capability is registered it will be defined in the database in "is_active=1". If you wish to change change the json schema perhaps to expand the limitations of a variable, we need to alter this state.
+Using the command 
+``` console
+(base) root@container$ finales db alter-state deactivate-capability --input-method-name <method_name>
+```
+When passing the method, you are asked if you want to proceed, since this action is irreversible in db.
+Once a capability is in the state "is_active=0", the quantity/method pair is no longer occupied in the MAP.
+You can therefore now add the capability using the new schema.
+
+
 
 ## How-to register/alter_state of a tenant
+
+
 
 ## How-to start the server
 Initialize the server using the command
