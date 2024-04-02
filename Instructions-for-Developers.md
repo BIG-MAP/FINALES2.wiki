@@ -19,3 +19,5 @@ This repository utilizes a branch "development" for all current developments of 
 When a new release of FINALES is ready and the code in the "development" branch is stable, a new release of the "main" branch will be scheduled.
 
 To contribute notice the pre-commits necessary for this repository (black, flake8, etc.), which will a necessity for successful CI in all PRs.
+
+Onec a PR is done and ready for review please assign MonikaVo og SKS94, who manages the repository.
