@@ -36,6 +36,13 @@ You can create a new user by running:
 
 The command line will prompt you for the password twice (or you can also provide it as `--password <password>`, but it won't be hidden in the prompt this way).
 
+## How-to initialize the db
+
 ## How-to add a new capability
 
 ## How-to register a new tenant
+
+## How-to
+## How-to
+## How-to
+## How-to
