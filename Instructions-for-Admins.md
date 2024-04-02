@@ -37,6 +37,10 @@ You can create a new user by running:
 The command line will prompt you for the password twice (or you can also provide it as `--password <password>`, but it won't be hidden in the prompt this way).
 
 ## How-to initialize the db
+Initializing the empty db file with the relational structure run 
+``` console
+(base) root@container$ finales db init
+```
 
 ## How-to add/alter capability
 
