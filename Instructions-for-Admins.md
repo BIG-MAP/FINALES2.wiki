@@ -34,7 +34,7 @@ You can create a new user by running:
 (base) root@container$ finales db add user <username>
 ```
 
-The command line will prompt you for the password twice (or you can also provide it as `--password <password>`, but it won't be hidden this way).
+The command line will prompt you for the password twice (or you can also provide it as `--password <password>`, but it won't be hidden in the prompt this way).
 
 ## How-to add a new capability
 
