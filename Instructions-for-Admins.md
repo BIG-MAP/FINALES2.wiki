@@ -38,11 +38,8 @@ The command line will prompt you for the password twice (or you can also provide
 
 ## How-to initialize the db
 
-## How-to add a new capability
+## How-to add/alter capability
 
-## How-to register a new tenant
+## How-to register/alter_state of a tenant
 
-## How-to
-## How-to
-## How-to
-## How-to
+## How-to start the server
