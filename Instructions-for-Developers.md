@@ -1,3 +1,3 @@
-# How-to open an issue
+## How-to open an issue
 
-# How-to contribute to the repository
+## How-to contribute to the repository
