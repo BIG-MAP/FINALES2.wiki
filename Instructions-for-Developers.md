@@ -15,7 +15,7 @@ Often more labels are applicable to a single issue
 
 
 ## How-to contribute to the repository
-This repository utilizes a branch "development" for all current developments of the server. When making a new pull request it is therefore important to branch out the "development" branch.
-When a new new release of FINALES is ready and the code in the "development" branch is stable, a new release of the "main" branch will be scheduled.
+This repository utilizes a branch "development" for all current developments of the server. When making a new pull request it is therefore important to branch out from the "development" branch.
+When a new release of FINALES is ready and the code in the "development" branch is stable, a new release of the "main" branch will be scheduled.
 
 To contribute notice the pre-commits necessary for this repository (black, flake8, etc.), which will a necessity for successful CI in all PRs.
