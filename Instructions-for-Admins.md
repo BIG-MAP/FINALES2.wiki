@@ -10,7 +10,7 @@ Additionally, if this the first time starting the instance, you will need to fir
 ``` console
 (base) root@container$ finales db init
 ```
-
+Note that if a database has already been initialized and not deleted, the original database is not overwritten.
 As long as you have the database, you can start the server by running:
 
 ``` console
@@ -20,10 +20,6 @@ As long as you have the database, you can start the server by running:
 This will block the current terminal (you can stop the server by pressing CTRL+C).
 Note that you can make changes in the server (creating new users, adding capabilities, registering tenants) without the need to stop and restart it.
 
-Alternative names for this page:
-* Guidelines for Admins
-* Manual for Admins
-* How-to manage FINALES
 
 ## How-to add a new user
 
@@ -36,12 +32,6 @@ You can create a new user by running:
 
 The command line will prompt you for the password twice (or you can also provide it as `--password <password>`, but it won't be hidden in the prompt this way).
 
-## How-to initialize the db
-Initializing the empty db file with the relational structure run 
-``` console
-(base) root@container$ finales db init
-```
-Note that if a database has already been initialized and not deleted, the original database is not overwritten.
 ## How-to add/alter capability
 We define a capability as a quantity/method pair accompanied by a json schema defining with the pair, the necessary limitations and the structure of the subsequent output. If the schema for the capability is ready you run
 ``` console
@@ -81,11 +71,3 @@ If the uuid for the tenant is not available at hand you can retrieve using
 (base) root@container$ finales db get tenant-uuid
 ```
 which returns uuid for all tenants, with an optional argument '--input-name <tenant_name>'.
-
-
-## How-to start the server
-Initialize the server using the command
-``` console
-(base) root@container$ finales server start --ip <ip> --port <port>
-```
-and input the ip address and port for the server.
