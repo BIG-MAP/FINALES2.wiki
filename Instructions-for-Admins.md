@@ -47,3 +47,8 @@ Initializing the empty db file with the relational structure run
 ## How-to register/alter_state of a tenant
 
 ## How-to start the server
+Initialize the server using the command
+``` console
+(base) root@container$ finales server start --ip <ip> --port <port>
+```
+and input the ip address and port for the server.
