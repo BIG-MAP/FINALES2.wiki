@@ -74,6 +74,6 @@ If the uuid for the tenant is not available at hand you can retrieve using
 which returns uuid for all tenants, with an optional argument '--input-name <tenant_name>'.
 
 ## How-to expose the endpoint for dumping the server database
-It was deemed necessary that the FINALES database should be exposed through an endpoint, to facilitate archiving of results. To have a tenant purely responsible for archiving the results on the go, the endpoint needs to exposed.
-To enable the endpoint GET/database_dump/{access_key} an access key has to be created within the docker environment.
-In the .docker/docker-compose.yml file look for 'KEY_DATABASE_DUMP_ENDPOINT_ACCESS: "DEFAULT_KEY_PLACEHOLDER"'. Input an access_key instead of "DEFAULT_KEY_PLACEHOLDER" and share this with the archiving tenant. docker-compose up up will then create this as an environment variable. Note that the placeholder key "DEFAULT_KEY_PLACEHOLDER" is internally restricted to be the access_key due to safety.
+It was deemed necessary that the FINALES database should be exposed through an endpoint, to facilitate archiving of results. To facilitate this endpoint for a potential archiving tenant, the server admin must enable it.
+To enable the endpoint "GET/database_dump/{access_key}" an access key has to be created within the docker environment.
+In the .docker/docker-compose.yml file look for 'KEY_DATABASE_DUMP_ENDPOINT_ACCESS: "DEFAULT_KEY_PLACEHOLDER"'. Input an access_key instead of "DEFAULT_KEY_PLACEHOLDER" and share this with the archiving tenant. Running "docker-compose up" will then create this as an environment variable. Note that the placeholder key "DEFAULT_KEY_PLACEHOLDER" is internally restricted to be the access_key due to safety.
