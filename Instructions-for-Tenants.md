@@ -28,13 +28,27 @@ If the tenant has not made sure their capability is present in FINALES, first fo
 Note that all endpoints in FINALES requires user authentication.
 ## How-to check the capabilities of the server
 Call the endpoint /capabilities/ which retrieves all capabilities currently in the MAP. You can filter for currently_available, which will allow you to also retrieve the capabilities that are registered but not active anymore. The endpoint returns a list of dictionaries with the capabilities with the information
+``` python
+[
+  # There will be a list of objects, each with a different (quantity, method) pair,
+  # for describing the different capabilities of the server
+  {
+    "quantity": str,
+    # this is the name of the quantity
 
-{
-    "quantity": "string",
-    "method": "string",
-    "json_schema_specifications": {},
-    "json_schema_result_output": {}
-}
+    "method": str,
+    # this is the name of the method used to obtain the quantity
+
+    "json_schema_specifications": dict,
+    # this is a json schema that describes what the dictionary of parameters
+    # for the method should look like
+
+    "json_schema_result_output": dict,
+    # this is a json schema that describes what the output dictionary in the
+    # posted results should look like
+  }
+]
+```
 
 ## How-to check the limitations of the server
 
