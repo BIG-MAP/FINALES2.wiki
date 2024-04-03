@@ -1,5 +1,5 @@
 To ease the development of new tenants, a reference tenant has been provided in the repository in the folder src/FINALES2/tenants.
-Since the tenant communication with the server is done entirely through HTTP protocols, a tenant does not need to be implemented in Python as the reference tenant.
+Since the tenant communication with the server is done entirely through HTTP protocols, a tenant does not need to be implemented in Python as the reference tenant. Here a description of the core server interactions for a tenant are described
 
 ## How-to register users, capabilities, or tenants
 
