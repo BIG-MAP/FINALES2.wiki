@@ -1,7 +1,7 @@
 This sections contains information for developers who either want to report a bug or create a pull request. Please adhere to the guidelines below:
 
-* [Adding users](https://github.com/BIG-MAP/FINALES2/wiki/Instructions-for-Developers#how-to-open-an-issue)
-* [Adding users](https://github.com/BIG-MAP/FINALES2/wiki/Instructions-for-Developers#how-to-contribute-to-the-repository)
+* [Report an issue](https://github.com/BIG-MAP/FINALES2/wiki/Instructions-for-Developers#how-to-open-an-issue)
+* [Creating a pull request](https://github.com/BIG-MAP/FINALES2/wiki/Instructions-for-Developers#how-to-contribute-to-the-repository)
 
 ## How-to open an issue
 If you wish to raise an issue to either report a bug or a suggestion to a new feature for the server feel free to do so.
