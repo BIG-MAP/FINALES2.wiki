@@ -55,7 +55,7 @@ The endpoint GET/limitations/ exposes the limitations of all the tenants that ar
 
 ## How-to submit a new request and track it
 Through the post endpoint POST/request/ one can request a simulation/experiment with defined parameters for a quantity. Using the json structure
-´´´python
+```python
 {
   "quantity": "string",
   "methods": [
@@ -68,7 +68,7 @@ Through the post endpoint POST/request/ one can request a simulation/experiment 
   },
   "tenant_uuid": "string"
 }
-´´´
+```
 Here methods is a list since several methods can be prompted to report the quantity. Since different methods need different input parameters, the parameters is a dict of dicts with method names as keys.
 Once a tenant post a request the server returns the uuid of the request. This can be used to track the specific request using GET/requests/{object_id}, to see if the status of the request has gone from pending --> (reserved, resolved). The original poster of the request can retract the request using the POST/{object_id}/update_status endpoint.
 
