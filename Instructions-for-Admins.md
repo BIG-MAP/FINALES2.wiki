@@ -1,7 +1,7 @@
 This section contains the instructions on how to manage a FINALES server.
 This includes:
 * [Adding users](https://github.com/BIG-MAP/FINALES2/wiki/Instructions-for-Admins#how-to-add-a-new-user)
-* [Adding limitations](https://github.com/BIG-MAP/FINALES2/wiki/Instructions-for-Admins#how-to-add-a-new-capability)
+* [Adding limitations](https://github.com/BIG-MAP/FINALES2/wiki/Instructions-for-Admins#how-to-add/alter-a-capability)
 * [Registering tenants](https://github.com/BIG-MAP/FINALES2/wiki/Instructions-for-Admins#how-to-register-a-new-tenant)
 
 It is assumed that you already have the FINALES package [installed in a working environment]().
