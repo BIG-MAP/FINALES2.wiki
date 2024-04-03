@@ -3,6 +3,7 @@ This includes:
 * [Adding users](https://github.com/BIG-MAP/FINALES2/wiki/Instructions-for-Admins#how-to-add-a-new-user)
 * [Adding capabilities](https://github.com/BIG-MAP/FINALES2/wiki/Instructions-for-Admins#how-to-addalter-a-capability)
 * [Registering tenants](https://github.com/BIG-MAP/FINALES2/wiki/Instructions-for-Admins#how-to-registeralter_state-of-a-tenant)
+* [Expose endpoint for db download](https://github.com/BIG-MAP/FINALES2/wiki/Instructions-for-Admins#how-to-expose-the-endpoint-for-dumping-the-server-database)
 
 It is assumed that you already have the FINALES package [installed in a working environment]().
 Additionally, if this the first time starting the instance, you will need to first create the database by running:
@@ -71,3 +72,8 @@ If the uuid for the tenant is not available at hand you can retrieve using
 (base) root@container$ finales db get tenant-uuid
 ```
 which returns uuid for all tenants, with an optional argument '--input-name <tenant_name>'.
+
+## How-to expose the endpoint for dumping the server database
+It was deemed necessary that the FINALES database should be exposed through an endpoint, to facilitate archiving of results. To have a tenant purely responsible for archiving the results on the go, the endpoint needs to exposed.
+To enable the endpoint GET/database_dump/{access_key} an access key has to be created within the docker environment.
+In the .docker/docker-compose.yml file look for 'KEY_DATABASE_DUMP_ENDPOINT_ACCESS: "DEFAULT_KEY_PLACEHOLDER"'. Input an access_key instead of "DEFAULT_KEY_PLACEHOLDER" and share this with the archiving tenant. docker-compose up up will then create this as an environment variable. Note that the placeholder key "DEFAULT_KEY_PLACEHOLDER" is internally restricted to be the access_key due to safety.
