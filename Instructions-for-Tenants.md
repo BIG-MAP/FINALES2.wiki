@@ -1,4 +1,5 @@
-to-do
+To ease the development of new tenants, a reference tenant has been provided in the repository in the folder src/FINALES2/tenants.
+Since the tenant communication with the server is done entirely through HTTP protocols, a tenant does not need to be implemented in Python as the reference tenant.
 
 ## How-to register users, capabilities, or tenants
 
@@ -22,8 +23,18 @@ If the tenant has not made sure their capability is present in FINALES, first fo
 .....
 
 ## How-to authenticate with the server
+...
 
+Note that all endpoints in FINALES requires user authentication.
 ## How-to check the capabilities of the server
+Call the endpoint /capabilities/ which retrieves all capabilities currently in the MAP. You can filter for currently_available, which will allow you to also retrieve the capabilities that are registered but not active anymore. The endpoint returns a list of dictionaries with the capabilities with the information
+
+{
+    "quantity": "string",
+    "method": "string",
+    "json_schema_specifications": {},
+    "json_schema_result_output": {}
+}
 
 ## How-to check the limitations of the server
 
