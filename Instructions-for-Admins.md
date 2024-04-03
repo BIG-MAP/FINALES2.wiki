@@ -1,8 +1,8 @@
 This section contains the instructions on how to manage a FINALES server.
 This includes:
 * [Adding users](https://github.com/BIG-MAP/FINALES2/wiki/Instructions-for-Admins#how-to-add-a-new-user)
-* [Adding limitations](https://github.com/BIG-MAP/FINALES2/wiki/Instructions-for-Admins#how-to-add/alter-a-capability)
-* [Registering tenants](https://github.com/BIG-MAP/FINALES2/wiki/Instructions-for-Admins#how-to-register-a-new-tenant)
+* [Adding capabilities](https://github.com/BIG-MAP/FINALES2/wiki/Instructions-for-Admins#how-to-add/alter-a-capability)
+* [Registering tenants](https://github.com/BIG-MAP/FINALES2/wiki/Instructions-for-Admins#how-to-register/alter_state-of-a-tenant)
 
 It is assumed that you already have the FINALES package [installed in a working environment]().
 Additionally, if this the first time starting the instance, you will need to first create the database by running:
@@ -32,7 +32,7 @@ You can create a new user by running:
 
 The command line will prompt you for the password twice (or you can also provide it as `--password <password>`, but it won't be hidden in the prompt this way).
 
-## How-to add/alter capability
+## How-to add/alter a capability
 We define a capability as a quantity/method pair accompanied by a json schema defining with the pair, the necessary limitations and the structure of the subsequent output. If the schema for the capability is ready you run
 ``` console
 (base) root@container$ finales db add capability --input-filepath <filepath>
