@@ -13,7 +13,7 @@ Please check the rest of the documentation in the [wiki of the project](https://
 The server release 1.0.0 employs a comprehensive relational database design shown below
 ![finales_db_table_scheme](https://github.com/BIG-MAP/FINALES2/assets/33518803/76098210-a471-444f-a206-41695880ba99)
 By utilising uuid's, timestamps and logging tables the server employs an (almost) append only structure.
-For the append only structure to be enforced status columns in the request and results table should be handled by logging tables, which is planned for the next release. The (almost) append only design and timestamps allow for easy tracebility and reproducability in a server campaign.
+For the append only structure to be enforced is_active columns in the request and results table should be handled by logging tables, which is planned for the next release(small changes to the status columns are also needed). The (almost) append only design and timestamps allow for easy traceability and reproducibility in a server campaign.
 
 ### uuid
 As shown in the figure above each tenant, request and result will be associated with a uuid. These uuid's are employed as primary keys and map tables to eachother through foreign keys. These keys will identify any tenant, request and result in the server, which will be used as the id of specific objects in a final ontology mapping.
