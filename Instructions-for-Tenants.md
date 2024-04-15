@@ -20,12 +20,52 @@ Usergroup: NOT YET IMPLEMENTED
 ### Tenant registration
 If the tenant has not made sure their capability is present in FINALES, first follow "How to add new schemas for my quantity and method" at https://github.com/BIG-MAP/FINALES2_schemas.
 
-.....
+Once the respective capability is registered, create the JSON description of your tenant. To facilitate this process, it is recommended to base your tenant implementation on the Tenant class defined in the [reference Tenant](src/FINALES2/tenants/referenceTenant.py). The JSON description of the tenant can then be created by calling the `tenant_object_to_json` method of the tenant object. The resulting JSON file will be saved as `<tenant name>.json` in the folder, in from which the method was invoked.
+The JSON file contains the definition of the tenant in the following format:
+
+```
+{
+  "name": "<tenant name>",
+  "limitations": [
+    {
+      "quantity": "<quantity served by the tenant",
+      "method": "<method provided by the tenant>",
+      "limitations": {
+        <a dictionary stating limitations for each parameter in the input schema of quantity-method pair>   
+      }
+    }
+  ],
+  "contact_person": "["<name/alias of contact person>"]"
+}
+```
+
+The limitations dictionary is of the form `{"<parameter name>": <limitations}`. Limitations are typically lists of objects of the same type as the parameter value. Floats and integers are treated separately as they allow to specify ranges of accepted values using a minimum and maximum value additional to specifying a list of acceptable values. This means:
+
+| parameter type | limitations type |
+|----------------|------------------|
+| str | list(str) |
+| dict | list(dict) |
+| list | list(list) |
+| int | list(int) or list({"min": <minimum of acceptable range>", "max": <maximum of acceptable range>"}) or a mixed list of the two types of values|
+| float | list(float) or list({"min": <minimum of acceptable range>", "max": <maximum of acceptable range>"})  or a mixed list of the two types of values |
+
+The JSON file obtained for the tenant is subsequently sent via email to the FINALES administrator, who registers the tenant in the FINALES using this file by following the instructions given in the admin section of this Wiki under [How-to register/alter_state of a tenant](https://github.com/BIG-MAP/FINALES2/wiki/Instructions-for-Admins#how-to-registeralter_state-of-a-tenant).
 
 ## How-to authenticate with the server
-...
+The FINALES administrator can register users in the server according to the instructions given in [How-to add a new user](https://github.com/BIG-MAP/FINALES2/wiki/Instructions-for-Admins#how-to-add-a-new-user).
 
-Note that all endpoints in FINALES requires user authentication.
+Once a user is registered, the username and password can be used to authenticate by calling the endpoint `/user_management/authenticate` and passing the username and password. The response of the endpoint contains a token and a token type, which need to be saved in an authentication header in the following format:
+
+```
+{
+    "accept": "application/json",
+    "Authorization": (
+        "<capitalized token type>"
+        "<access token>"
+}
+```
+This authentication header is subsequently included in the `headers` key when calling endpoints requiring authentication. Note that all endpoints in the FINALES except the authentication endpoint itself require user authentication and some of them require additional entries in the dictionary passed to the `headers` key of their call. A frequently needed additional key-value pair is `"Content-Type": "application/x-www-form-urlencoded"`.
+
 ## How-to check the capabilities of the server
 Call the endpoint GET/capabilities/ which retrieves all capabilities currently in the MAP. You can filter for currently_available, which will allow you to also retrieve the capabilities that are registered but not active anymore. The endpoint returns a list of dictionaries with the capabilities with the information
 ``` python
