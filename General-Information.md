@@ -17,3 +17,6 @@ For the append only structure to be enforced is_active columns in the request an
 
 ### uuid
 As shown in the figure above each tenant, request and result will be associated with a uuid. These uuid's are employed as primary keys and map tables to eachother through foreign keys. These keys will identify any tenant, request and result in the server, which will be used as the id of specific objects in a final ontology mapping.
+
+### Copyright
+Code that have specifically been written by DTU employees is a copyright © 2023 Technical University of Denmark.
