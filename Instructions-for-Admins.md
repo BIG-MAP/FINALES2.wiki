@@ -20,7 +20,7 @@ As long as you have the database, you can start the server by running:
 
 This will block the current terminal (you can stop the server by pressing CTRL+C).
 Note that you can make changes in the server (creating new users, adding capabilities, registering tenants) without the need to stop and restart it.
-
+You can see the interface by copy pasting the path stated in the terminal and adding "/docs" at the end into a browser.
 
 ## How-to add a new user
 
