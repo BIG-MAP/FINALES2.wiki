@@ -1,11 +1,14 @@
+# Instructions for Admins
+
 This section contains the instructions on how to manage a FINALES server.
 This includes:
-* [Adding users](https://github.com/BIG-MAP/FINALES2/wiki/Instructions-for-Admins#how-to-add-a-new-user)
-* [Adding capabilities](https://github.com/BIG-MAP/FINALES2/wiki/Instructions-for-Admins#how-to-addalter-a-capability)
-* [Registering tenants](https://github.com/BIG-MAP/FINALES2/wiki/Instructions-for-Admins#how-to-registeralter_state-of-a-tenant)
-* [Expose endpoint for db download](https://github.com/BIG-MAP/FINALES2/wiki/Instructions-for-Admins#how-to-expose-the-endpoint-for-dumping-the-server-database)
+* [Adding users](3_Instructions-for-Admins#how-to-add-a-new-user)
+* [Adding capabilities](3_Instructions-for-Admins#how-to-addalter-a-capability)
+* [Registering tenants](3_Instructions-for-Admins#how-to-registeralter_state-of-a-tenant)
+* [Expose endpoint for db download](3_Instructions-for-Admins#how-to-expose-the-endpoint-for-dumping-the-server-database)
 
-It is assumed that you already have the FINALES package [installed in a working environment]().
+It is assumed that you already have the FINALES package [installed in a working environment](2_Installation-and-working-environment.md), your container is running after executing `docker start <container name>`.
+If you are **not** executing the following commands in a terminal inside your container, you need to prefix all of the following CLI commands and enter them as `docker exec -it <container name or id> [commands]`.
 Additionally, if this the first time starting the instance, you will need to first create the database by running:
 
 ``` console
@@ -21,6 +24,8 @@ As long as you have the database, you can start the server by running:
 This will block the current terminal (you can stop the server by pressing CTRL+C).
 Note that you can make changes in the server (creating new users, adding capabilities, registering tenants) without the need to stop and restart it.
 You can see the interface by copy pasting the path stated in the terminal and adding "/docs" at the end into a browser.
+
+Commands to administer the server will need to be executed in a new (WSL) terminal. It is recommended to have the terminal showing the server logs side-by-side with the terminal used for administration to monitor the events on the server.
 
 ## How-to add a new user
 

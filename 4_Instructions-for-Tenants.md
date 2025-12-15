@@ -62,6 +62,7 @@ Once a user is registered, the username and password can be used to authenticate
     "Authorization": (
         "<capitalized token type>"
         "<access token>"
+    )
 }
 ```
 This authentication header is subsequently included in the `headers` key when calling endpoints requiring authentication. Note that all endpoints in the FINALES except the authentication endpoint itself require user authentication and some of them require additional entries in the dictionary passed to the `headers` key of their call. A frequently needed additional key-value pair is `"Content-Type": "application/x-www-form-urlencoded"`.
